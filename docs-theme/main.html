@@ -1,0 +1,136 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ 'img/favicon.ico' | url }}">
+    <link rel="stylesheet" href="{{ 'style.css' | url }}">
+    <title>{{ page.title }} - {{ config.site_name }}</title>
+</head>
+<body>
+    <nav class="sidebar" id="sidebar" aria-label="Site navigation">
+        <a href="{{ base_url }}/" class="site-title">
+            <img src="{{ 'img/icon.svg' | url }}" class="site-logo" alt="">
+            <span>{{ config.site_name }}</span>
+        </a>
+        <p class="site-description">{{ config.site_description }}</p>
+        <div class="nav-label">Contents</div>
+        <ul class="nav-list">
+            {% for item in nav %}
+            <li>
+                <a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% endif %}>
+                    {{ item.title }}
+                </a>
+                {% if item.children %}
+                <ul>
+                    {% for child in item.children %}
+                    <li><a href="{{ child.url | url }}" {% if child.active %}aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <button class="sidebar-backdrop" type="button" aria-label="Close navigation" onclick="toggleSidebar(false)"></button>
+
+    <div class="page-wrapper">
+        <header class="topbar">
+            <div class="topbar-actions">
+                <button class="icon-button mobile-menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">
+                    <span aria-hidden="true">&#9776;</span>
+                </button>
+                <div class="breadcrumbs">{{ config.site_name }} / {{ page.title }}</div>
+            </div>
+            <button class="icon-button theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark theme" title="Switch theme">
+                <span aria-hidden="true">&#9680;</span>
+            </button>
+        </header>
+
+        <div class="content-layout">
+            <main class="content">
+                {{ page.content }}
+                <footer class="footer">
+                    Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>; code highlighting by <a href="https://highlightjs.org/">Highlight.js</a>.
+                </footer>
+            </main>
+            <aside class="toc" aria-label="On this page">
+                <div class="toc-title">On this page</div>
+                <ul>
+                    {% for item in page.toc %}
+                    <li>
+                        <a href="{{ item.url | url }}">{{ item.title }}</a>
+                        {% if item.children %}
+                        <ul>
+                            {% for child in item.children %}
+                            <li><a href="{{ child.url | url }}">{{ child.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar(forceOpen) {
+            const isMobile = window.matchMedia("(max-width: 768px)").matches;
+            const button = document.querySelector(".mobile-menu");
+            const isOpen = isMobile
+                ? document.body.classList.contains("sidebar-open")
+                : !document.body.classList.contains("sidebar-collapsed");
+            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+
+            document.body.classList.toggle("sidebar-open", isMobile && shouldOpen);
+            document.body.classList.toggle("sidebar-collapsed", !isMobile && !shouldOpen);
+            button.setAttribute("aria-expanded", String(shouldOpen));
+            button.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
+        }
+
+        function applyTheme(theme, persist = true) {
+            document.documentElement.dataset.theme = theme;
+            const nextAction = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+            const button = document.querySelector(".theme-toggle");
+            button.setAttribute("aria-label", nextAction);
+            button.title = nextAction;
+            if (persist) {
+                try {
+                    localStorage.setItem("docs-theme", theme);
+                } catch (error) {
+                    // The theme still applies when browser storage is unavailable.
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.dataset.theme || "light";
+            applyTheme(current === "dark" ? "light" : "dark");
+        }
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && document.body.classList.contains("sidebar-open")) {
+                toggleSidebar(false);
+            }
+        });
+
+        let savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem("docs-theme");
+        } catch (error) {
+            // Use the system preference when browser storage is unavailable.
+        }
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        applyTheme(savedTheme || systemTheme, false);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js" crossorigin="anonymous"></script>
+    <script src="{{ 'nitro-highlight.js' | url }}"></script>
+    <script>
+        if (window.hljs) {
+            hljs.highlightAll();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+site_name: Nitro Reference Manual
+site_description: Current language design and compiler reference for Nitro
+site_url: https://nitro.arshavirm.com/docs/
+use_directory_urls: true
+site_dir: site/docs
+docs_dir: docs
+
+nav:
+  - Preface: index.md
+  - Introduction: introduction.md
+  - Command-line use: command-line.md
+  - Projects and builds: project-system.md
+  - Python API: python-api.md
+  - Language reference:
+      - Primitive types and values: primitive-types-and-values.md
+      - Structs, unions, and enums: composite-types.md
+      - Operators: operators.md
+      - Comments: comments.md
+      - Conditional branching: control-flow.md
+      - Modules: modules.md
+      - Functions: functions.md
+      - Inline assembly: raw.md
+      - Compile-time programming: compile-time.md
+      - Program entry points: program-entry-points.md
+
+theme:
+  name: null
+  custom_dir: docs-theme/
+
+watch:
+  - docs-theme/

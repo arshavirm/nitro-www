@@ -8,7 +8,13 @@ This manual covers the currently implemented core language. It does not define a
 
 ## Start with the compiler
 
-Install the Python implementation from PyPI:
+The recommended way to install the Python implementation is with [pipx](https://pipx.pypa.io/), which installs the `nitro` command in an isolated environment. Install pipx first if needed, then run:
+
+```console
+pipx install nitro-python
+```
+
+You can also install Nitro into the active Python environment with pip:
 
 ```console
 python -m pip install nitro-python

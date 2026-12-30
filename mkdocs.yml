@@ -8,6 +8,7 @@ docs_dir: docs
 nav:
   - Preface: index.md
   - Introduction: introduction.md
+  - About the creator: about.md
   - Command-line use: command-line.md
   - Projects and builds: project-system.md
   - Python API: python-api.md

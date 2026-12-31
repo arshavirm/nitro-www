@@ -9,7 +9,7 @@ The project orchestrator also provides `nitro new`, `nitro build`, `nitro clean`
 Install the Python implementation:
 
 ```console
-python -m pip install nitro-python
+pipx install nitro-python
 ```
 
 Confirm the command is available and inspect its built-in help:

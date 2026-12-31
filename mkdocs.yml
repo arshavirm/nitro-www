@@ -11,6 +11,7 @@ nav:
   - About the creator: about.md
   - Command-line use: command-line.md
   - Projects and builds: project-system.md
+  - C and CMake interoperability: c-and-cmake-interop.md
   - Python API: python-api.md
   - Language reference:
       - Primitive types and values: primitive-types-and-values.md

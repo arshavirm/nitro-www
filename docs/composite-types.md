@@ -20,6 +20,37 @@ Person p = Person{1, "gabe"};
 i32 id = p.id;
 ```
 
+### Utility functions for structs
+
+Structs are data-only aggregates. Nitro does not place methods or hidden
+function pointers inside a struct, which keeps its layout compatible with C.
+Define method-like operations as module functions whose first parameter is a
+pointer to the struct:
+
+```nitro
+struct<T> Vector {
+    T* data;
+    u64 length;
+    u64 capacity;
+}
+
+func<T> bool Vector_push(Vector<T>* vector, T value) {
+    if ((*vector).length >= (*vector).capacity) {
+        return false;
+    }
+    T* data = (*vector).data;
+    data[(*vector).length] = value;
+    (*vector).length = (*vector).length + 1;
+    return true;
+}
+```
+
+The explicit receiver pointer gives these functions a stable C-compatible ABI.
+Libraries should group them with their type, for example
+`std.collections.Vector_push` and `std.collections.Vector_pop`. A future method
+syntax, if introduced, must lower to the same free-function form and must not
+add fields, vtables, or receiver metadata to the aggregate.
+
 An anonymous struct can be declared directly as a variable's type. Its initializer values also follow field declaration order. Field defaults are used when the variable has no explicit initializer:
 
 ```nitro

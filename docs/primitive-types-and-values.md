@@ -147,6 +147,24 @@ i32 copy = *pointer;
 
 `*pointer` loads the pointed-to value. In an assignment such as `*pointer = 24`, it stores through the pointer into the pointed-to value. The pointer must refer to valid, correctly aligned storage for the pointed-to type. Address-of and dereference can be combined in expressions, subject to the same validity requirement.
 
+### Index arrays and pointers
+
+Use postfix indexing with an array or pointer and an integer index:
+
+```nitro
+i32[2] values = {10, 20};
+i32 first = values[0];
+values[1] = first + 5;
+
+i32* pointer = &(values[0]);
+pointer[1] = 30;
+```
+
+`base[index]` selects the element at that offset. An indexed expression is an
+lvalue, so it can be read, assigned to, or passed to address-of. Indexing lowers
+to a raw pointer offset and does not add a bounds check; code that needs checked
+access must provide that policy at the library or application level.
+
 For a pointer to a struct, place the member name after the dereferenced pointer. Nitro treats `*pointer.field` as `(*pointer).field`, for both reads and writes:
 
 ```nitro
